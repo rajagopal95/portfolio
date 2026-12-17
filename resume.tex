@@ -1,0 +1,90 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{lmodern,enumitem,titlesec}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0pt,topsep=2pt,parsep=0pt}
+\newcommand{\entry}[2]{\vspace{3pt}\textbf{#1}\hfill #2\par}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries N N Rajagopal}\\[3pt]
+Salem \textbar{} 9600977536 \textbar{} \href{mailto:gopalnnraja@gmail.com}{gopalnnraja@gmail.com}\\
+\href{https://linkedin.com/in/raja-gopal-833145295}{linkedin.com/in/raja-gopal-833145295} \textbar{}
+\href{https://github.com/rajagopal95}{github.com/rajagopal95}
+\end{center}
+
+\section{Summary}
+Final-year Robotics and Automation undergraduate with hands-on experience in deploying and tuning
+Autonomous Mobile Robots (AMRs) using ROS1 and ROS2. Skilled in Nav2, SLAM, AMCL, LiDAR integration,
+Gazebo/RViz simulation, multi-robot systems and robot commissioning.
+
+\section{Experience}
+\entry{Robot Operator Trainee (Intern), Spotless AI Robotics, Salem}{07/2026 -- 12/2026}
+\begin{itemize}
+\item Deployed, operated and maintained AMRs for hospital disinfection using ROS2 autonomous navigation.
+\item Configured and tuned Nav2 with the NavFn planner, SLAM, AMCL, LiDAR localization and waypoints.
+\item Resolved mapping, localization, TF and planner issues during real-world deployments.
+\item Performed commissioning, calibration and functional testing before field deployment.
+\item Built a TurtleBot-style mini robot with SpotbotLite functions as a mini project and tuned its navigation.
+\end{itemize}
+
+\entry{CAD Designer Intern, Yoi Robotics LLP, Coimbatore}{02/2024 -- 02/2025}
+\begin{itemize}
+\item Designed 10+ robotic components in SolidWorks and Fusion 360 for industrial automation.
+\item Reduced material usage by optimizing geometry while maintaining strength and fit tolerances.
+\item Prepared engineering drawings and validated designs through interference and tolerance checks.
+\end{itemize}
+
+\section{Projects}
+\entry{Swarm Robotics}{ROS2 Humble}
+\begin{itemize}
+\item Deployed a dual-robot system (bumpy5 and bumpy7) on Raspberry Pi with Nav2.
+\item Fixed namespaced TF2 frame issues and AMCL localization failures.
+\item Wrote a zone-based patrol script using the NavigateToPose action with map splitting.
+\item Developing decentralized coordination, task allocation and formation control.
+\end{itemize}
+
+\entry{Forklift Robot}{Nav2}
+\begin{itemize}
+\item Worked on forklift navigation using the Smac planner with MPPI and Regulated Pure Pursuit controllers.
+\end{itemize}
+
+\entry{Autonomous Mobile Robot, 250 kg Payload}{ROS2}
+\begin{itemize}
+\item Adapted the open-source Linorobot stack by updating the URDF (wheel separation and dimensions).
+\item Tuned PID gains and Nav2 (AMCL, NavFn planner, DWB controller) for indoor waypoint navigation.
+\end{itemize}
+
+\entry{Autonomous Mobile Robot, 20 kg Payload}{ROS1 Noetic}
+\begin{itemize}
+\item Adapted the open-source Linorobot stack to a differential-drive robot through URDF changes and PID tuning.
+\item Ran gmapping SLAM and NavFn-based navigation, validated in Gazebo and RViz.
+\end{itemize}
+
+\entry{Cafe Butler Robot}{ROS2}
+\begin{itemize}
+\item Built separate packages for description, simulation, navigation, bring-up and task execution.
+\item Integrated Nav2, LiDAR and AMCL for waypoint-based table delivery, tested in Gazebo.
+\end{itemize}
+
+\section{Technical Skills}
+\textbf{Navigation:} ROS1 (Noetic), ROS2 (Humble), Nav2, AMCL, TF2, ros2\_control, colcon, gmapping, Cartographer\\
+\textbf{Programming:} Python, C\\
+\textbf{Simulation:} Gazebo Classic, Gazebo Harmonic, RViz, ROS--Gazebo bridge\\
+\textbf{Hardware:} Raspberry Pi, Arduino, Teensy, Jetson, Odroid, STM32, LiDAR\\
+\textbf{CAD:} SolidWorks, Fusion 360\\
+\textbf{Tools:} Linux (Ubuntu), Git/GitHub, SSH, VS Code, PlatformIO
+
+\section{Education}
+\entry{B.E. Robotics and Automation, Sri Ramakrishna Engineering College}{2023 -- 2027}
+CGPA: 8.05
+
+\section{Certifications}
+Python Programming (Infosys Springboard), SolidWorks (LinkedIn Learning), MATLAB \& Simulink Onramp (MathWorks)
+\end{document}
