@@ -1,90 +1,100 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1.5cm]{geometry}
-\usepackage{lmodern,enumitem,titlesec}
+\usepackage[left=1.5cm,right=1.5cm,top=1.4cm,bottom=1.4cm]{geometry}
+\IfFileExists{sourcesanspro.sty}{\usepackage[default]{sourcesanspro}}{\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}}
+\IfFileExists{fontawesome5.sty}{\usepackage{fontawesome5}}{\newcommand{\faIcon}[1]{}}
+\usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
-\titlespacing*{\section}{0pt}{8pt}{4pt}
-\setlist[itemize]{leftmargin=1.2em,itemsep=0pt,topsep=2pt,parsep=0pt}
-\newcommand{\entry}[2]{\vspace{3pt}\textbf{#1}\hfill #2\par}
-
+\newcommand{\head}[1]{\par\vspace{8pt}{\large\bfseries #1}\par\vspace{-5pt}\rule{\linewidth}{1.2pt}\par\vspace{2pt}}
+\newcommand{\job}[4]{\vspace{4pt}\textbf{#1}\hfill #2\par\textit{#3}\hfill #4\par}
+\newlist{bl}{itemize}{1}
+\setlist[bl]{label=\textbullet,leftmargin=1em,rightmargin=0.2\linewidth,itemsep=0pt,topsep=1pt,parsep=0pt}
+\newlist{pl}{itemize}{1}
+\setlist[pl]{label=\textbullet,leftmargin=1em,itemsep=0pt,topsep=1pt,parsep=0pt}
+\newcommand{\skill}[2]{\textbf{#1}\par #2\par\vspace{8pt}}
 \begin{document}
 \begin{center}
-{\LARGE\bfseries N N Rajagopal}\\[3pt]
-Salem \textbar{} 9600977536 \textbar{} \href{mailto:gopalnnraja@gmail.com}{gopalnnraja@gmail.com}\\
-\href{https://linkedin.com/in/raja-gopal-833145295}{linkedin.com/in/raja-gopal-833145295} \textbar{}
-\href{https://github.com/rajagopal95}{github.com/rajagopal95}
+{\LARGE\bfseries N N Rajagopal}\\[2pt]
+{\large Final year student}\\[8pt]
+\faIcon{envelope}~gopalnnraja@gmail.com\quad \faIcon{phone}~9600977536\quad \faIcon{map-marker-alt}~Salem\quad \faIcon{linkedin}~\href{https://linkedin.com/in/raja-gopal-833145295}{linkedin.com/in/raja-gopal-833145295}\\[5pt]
+\faIcon{github}~\href{https://github.com/rajagopal95}{github.com/rajagopal95}
 \end{center}
-
-\section{Summary}
-Final-year Robotics and Automation undergraduate with hands-on experience in deploying and tuning
-Autonomous Mobile Robots (AMRs) using ROS1 and ROS2. Skilled in Nav2, SLAM, AMCL, LiDAR integration,
-Gazebo/RViz simulation, multi-robot systems and robot commissioning.
-
-\section{Experience}
-\entry{Robot Operator Trainee (Intern), Spotless AI Robotics, Salem}{07/2026 -- 12/2026}
-\begin{itemize}
-\item Deployed, operated and maintained AMRs for hospital disinfection using ROS2 autonomous navigation.
-\item Configured and tuned Nav2 with the NavFn planner, SLAM, AMCL, LiDAR localization and waypoints.
-\item Resolved mapping, localization, TF and planner issues during real-world deployments.
-\item Performed commissioning, calibration and functional testing before field deployment.
-\item Built a TurtleBot-style mini robot with SpotbotLite functions as a mini project and tuned its navigation.
-\end{itemize}
-
-\entry{CAD Designer Intern, Yoi Robotics LLP, Coimbatore}{02/2024 -- 02/2025}
-\begin{itemize}
-\item Designed 10+ robotic components in SolidWorks and Fusion 360 for industrial automation.
-\item Reduced material usage by optimizing geometry while maintaining strength and fit tolerances.
-\item Prepared engineering drawings and validated designs through interference and tolerance checks.
-\end{itemize}
-
-\section{Projects}
-\entry{Swarm Robotics}{ROS2 Humble}
-\begin{itemize}
-\item Deployed a dual-robot system (bumpy5 and bumpy7) on Raspberry Pi with Nav2.
-\item Fixed namespaced TF2 frame issues and AMCL localization failures.
-\item Wrote a zone-based patrol script using the NavigateToPose action with map splitting.
-\item Developing decentralized coordination, task allocation and formation control.
-\end{itemize}
-
-\entry{Forklift Robot}{Nav2}
-\begin{itemize}
-\item Worked on forklift navigation using the Smac planner with MPPI and Regulated Pure Pursuit controllers.
-\end{itemize}
-
-\entry{Autonomous Mobile Robot, 250 kg Payload}{ROS2}
-\begin{itemize}
-\item Adapted the open-source Linorobot stack by updating the URDF (wheel separation and dimensions).
-\item Tuned PID gains and Nav2 (AMCL, NavFn planner, DWB controller) for indoor waypoint navigation.
-\end{itemize}
-
-\entry{Autonomous Mobile Robot, 20 kg Payload}{ROS1 Noetic}
-\begin{itemize}
-\item Adapted the open-source Linorobot stack to a differential-drive robot through URDF changes and PID tuning.
-\item Ran gmapping SLAM and NavFn-based navigation, validated in Gazebo and RViz.
-\end{itemize}
-
-\entry{Cafe Butler Robot}{ROS2}
-\begin{itemize}
-\item Built separate packages for description, simulation, navigation, bring-up and task execution.
-\item Integrated Nav2, LiDAR and AMCL for waypoint-based table delivery, tested in Gazebo.
-\end{itemize}
-
-\section{Technical Skills}
-\textbf{Navigation:} ROS1 (Noetic), ROS2 (Humble), Nav2, AMCL, TF2, ros2\_control, colcon, gmapping, Cartographer\\
-\textbf{Programming:} Python, C\\
-\textbf{Simulation:} Gazebo Classic, Gazebo Harmonic, RViz, ROS--Gazebo bridge\\
-\textbf{Hardware:} Raspberry Pi, Arduino, Teensy, Jetson, Odroid, STM32, LiDAR\\
-\textbf{CAD:} SolidWorks, Fusion 360\\
-\textbf{Tools:} Linux (Ubuntu), Git/GitHub, SSH, VS Code, PlatformIO
-
-\section{Education}
-\entry{B.E. Robotics and Automation, Sri Ramakrishna Engineering College}{2023 -- 2027}
-CGPA: 8.05
-
-\section{Certifications}
-Python Programming (Infosys Springboard), SolidWorks (LinkedIn Learning), MATLAB \& Simulink Onramp (MathWorks)
+\head{Profile Summary}
+Robotics and Automation undergraduate with hands-on experience in designing, developing, and deploying Autonomous Mobile Robots (AMRs) using ROS1 and ROS2. Experienced in building scalable navigation systems with Nav2, SLAM, AMCL, TF2, LiDAR, and waypoint-based autonomous navigation for real-world and simulated environments. Skilled in multi-robot systems, path planning, localization, Gazebo/RViz simulation, and robot commissioning, with practical expertise in integrating embedded hardware, sensors, and computer vision solutions for autonomous robotic applications.
+\head{Experience}
+\job{Robot Operator Trainee (Intern)}{07/2026 -- 12/2026}{Spotless AI Robotics}{Salem}
+\begin{bl}
+\item Deployed, operated, and maintained autonomous mobile robots (AMRs) for hospital disinfection using ROS2-based autonomous navigation.
+\item Configured and optimized ROS2 Nav2 navigation with NavFn Planner, including SLAM, AMCL, LiDAR-based localization, and waypoint configuration.
+\item Troubleshot and resolved mapping, localization, TF, navigation, and planner issues during real-world robot deployments.
+\item Collaborated with robotics engineers to validate autonomous and manual disinfection workflows, improve robot performance, and support field commissioning.
+\item Performed robot commissioning, system calibration, and functional testing before field deployment to ensure reliable autonomous operation.
+\item Collected and analyzed navigation performance data to optimize localization accuracy, path planning, and overall mission reliability in hospital environments.
+\item Designed a TurtleBot-style mini robot with SpotbotLite functions as a mini project and tuned its navigation.
+\end{bl}
+\job{CAD Designer Intern}{02/2024 -- 02/2025}{Yoi Robotics LLP}{Coimbatore}
+\begin{bl}
+\item Designed and modeled 10+ robotic components using SolidWorks and Fusion 360 for industrial automation systems.
+\item Reduced material usage by optimizing component geometry while maintaining structural integrity and fit tolerances.
+\item Contributed to assembly-level design reviews focusing on alignment, manufacturability, and real-world constraints.
+\item Collaborated with robotics and manufacturing teams through iterative design cycles from concept to production-ready parts.
+\item Prepared detailed engineering drawings, assembly documentation, and manufacturing-ready models following industry design standards.
+\item Performed design validation through interference checks, tolerance analysis, and iterative prototyping to improve assembly efficiency and product reliability.
+\end{bl}
+\head{Technical Skills}
+\begin{minipage}[t]{0.48\linewidth}
+\skill{ROS / Navigation}{ROS1 (Noetic), ROS2 (Humble), Nav2, AMCL, TF2, ros2\_control, colcon, SLAM (gmapping, cartographer)}
+\skill{Programming}{Python, C}
+\skill{CAD \& Mechanical Design}{SolidWorks, Fusion 360 (assembly design, component modelling)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\skill{Simulation}{Gazebo Classic, Ignition Gazebo (Harmonic), RViz, Gazebo-ROS bridge}
+\skill{Embedded Systems \& Hardware}{Raspberry Pi, Arduino, Teensy Jetson, LiDAR integration, Odroid, STM32}
+\skill{DevOps / Tools}{Linux (Ubuntu), Git/GitHub, SSH, VS Code, Platform IO}
+\end{minipage}
+\newpage
+\head{Projects}
+\textbf{Swarm Robotics using ROS2}\par
+\begin{pl}
+\item Built and deployed a dual-robot system (bumpy5 \& bumpy7) on Raspberry Pi using ROS2 Humble with Nav2.
+\item Resolved persistent TF2 frame issues with namespaced frames (bumpy7/base\_footprint, bumpy7/odom) and fixed AMCL localization failures.
+\item Developed zone-based random patrol exploration script using NavigateToPose action with map-splitting logic for multi-robot coverage.
+\item Building a decentralized multi-robot coordination system using ROS2 with topic-based inter-robot communication.
+\item Implementing collaborative task allocation and formation control strategies for autonomous swarm behaviour.
+\end{pl}
+\vspace{6pt}
+\textbf{Autonomous Mobile Robot -- 250 kg Payload (ROS2)}\par
+\begin{pl}
+\item Developed a ROS2-based Autonomous Mobile Robot (AMR) capable of transporting payloads up to 250 kg in industrial environments, based on the open-source Linorobot stack.
+\item Integrated the Nav2 navigation stack with AMCL, LiDAR, and waypoint-based autonomous navigation for reliable indoor operation.
+\item Configured and optimized NavFn Planner and DWB Controller to improve path planning, obstacle avoidance, and navigation performance.
+\item Updated the URDF (wheel separation and dimensions) and tuned PID gains for the robot.
+\end{pl}
+\vspace{6pt}
+\textbf{Autonomous Mobile Robot -- 20 kg Payload (ROS1)}\par
+\begin{pl}
+\item Adapted the open-source Linorobot stack to a 20 kg payload differential-drive robot through URDF changes and PID tuning, using ROS1 Noetic.
+\item Implemented 2D SLAM (gmapping), localization, and autonomous navigation using the ROS Navigation Stack.
+\item Tuned NavFn-based navigation to achieve smooth path following, accurate obstacle avoidance, and stable navigation.
+\item Validated robot performance in Gazebo and RViz, including mapping, localization, and waypoint-based navigation in simulated environments.
+\end{pl}
+\vspace{6pt}
+\textbf{Cafe Butler Robot (ROS2)}\par
+\begin{pl}
+\item Developed a modular ROS2-based autonomous caf\'e service robot with separate packages for robot description, simulation, navigation, bring-up, and task execution.
+\item Designed and integrated the complete navigation stack using Nav2, LiDAR, AMCL, and waypoint-based autonomous table delivery.
+\item Built simulation and testing workflows in Gazebo with launch automation scripts for deployment, debugging, and workspace management.
+\item Implemented a scalable ROS2 workspace architecture, enabling efficient development, testing, and deployment of autonomous service robot functionalities.
+\end{pl}
+\vspace{6pt}
+\head{Education}
+\textbf{B.E. Robotics and Automation}\hfill 2023 -- 2027\par
+Sri Ramakrishna Engineering College\par CGPA: 8.05\par
+\head{Certifications}
+\begin{minipage}[t]{0.32\linewidth}\textbullet~Python Programming -- Infosys Springboard\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\textbullet~SolidWorks -- LinkedIn Learning\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\textbullet~MATLAB \& Simulink Onramp -- MathWorks\end{minipage}
 \end{document}
