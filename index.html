@@ -1305,6 +1305,101 @@
             background: color-mix(in srgb, var(--bg) 60%, transparent);
         }
 
+        /* ============ AGENT TYPING + SLIDING ============ */
+        .agent-line {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .72rem;
+            color: var(--muted);
+            margin: -1.2rem 0 1.6rem;
+            min-height: 1.2em;
+        }
+
+        .agent-line .pr {
+            color: var(--acc);
+        }
+
+        .agent-line .ok {
+            color: var(--ok);
+        }
+
+        .tx-caret {
+            display: inline-block;
+            width: 7px;
+            height: 1em;
+            margin-left: 2px;
+            background: var(--acc);
+            vertical-align: -2px;
+            box-shadow: 0 0 8px var(--glow);
+            animation: blink 1s steps(1) infinite;
+        }
+
+        .proj-body ul {
+            list-style: none;
+            margin-top: .2rem;
+        }
+
+        .proj-body li {
+            font-size: .85rem;
+            color: var(--muted);
+            padding: .25rem 0 .25rem 1.2rem;
+            position: relative;
+            line-height: 1.6;
+            max-width: 78ch;
+        }
+
+        .proj-body li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--acc);
+            font-size: .7rem;
+            top: .45rem;
+        }
+
+        .rv.from-l {
+            transform: translateX(-90px) scale(.985);
+        }
+
+        .rv.from-r {
+            transform: translateX(90px) scale(.985);
+        }
+
+        .rv.in,
+        .rv.in.from-l,
+        .rv.in.from-r {
+            transform: none;
+        }
+
+        .chip-pop {
+            opacity: 0;
+            transform: translateX(18px);
+            transition: opacity .45s ease, transform .45s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .rv.in .chip-pop {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (max-width: 700px) {
+
+            .rv.from-l,
+            .rv.from-r {
+                transform: translateX(0) translateY(26px) scale(.985);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .rv.from-l,
+            .rv.from-r,
+            .chip-pop {
+                transform: none;
+                opacity: 1;
+                transition: none;
+            }
+        }
+
         /* ============ REVEAL ============ */
         .rv {
             opacity: 0;
@@ -1419,8 +1514,7 @@
             <div>
                 <div class="hero-tag">B.E. Robotics &amp; Automation — Batch 2027</div>
                 <h1 class="hero-name">N N<br>Rajagopal</h1>
-                <div class="hero-role">Robotics Engineer<span class="sep">·</span>ROS2<span class="sep">·</span>Navigation<span
-                        class="sep">·</span>Computer Vision</div>
+                <div class="hero-role">Robotics Engineer<span class="sep">·</span>ROS2<span class="sep">·</span>Nav2 &amp; SLAM<span class="sep">·</span>Computer Vision</div>
                 <div class="hero-loc">Salem, Tamil Nadu, India</div>
                 <div class="cta-row">
                     <a href="#projects" class="btn btn-primary">View Projects</a>
@@ -1460,15 +1554,18 @@
         <section id="about">
             <div class="container">
                 <div class="shead rv"><span class="sidx">01 //</span><h2 class="stitle">About</h2></div>
+                <div class="agent-line rv"><span class="pr">agent ›</span> reading profile.md … <span class="ok">done ✓</span></div>
                 <div class="about-card glass card3d rv" style="--d:.08s">
                     <div class="t3d" data-tilt>
                         <p style="padding:2rem 2.2rem">
-                            I'm a final-year <b>Robotics &amp; Automation</b> student currently working inside live
-                            hospital deployments — operating and tuning autonomous disinfection robots for <b>Spotless
-                            AI Robotics</b>. Most of my time before that went into ROS2 workspaces: fusing sensor
-                            data, debugging TF trees, and getting Nav2 to behave across a range of differential-drive
-                            platforms. I also work across computer vision (<b>YOLOv8, OpenCV</b>) and mechanical design
-                            (<b>SolidWorks, Fusion 360</b>) from a CAD internship at Yoi Robotics.
+                            Robotics &amp; Automation undergraduate building autonomous mobile robots with <b>ROS1 and
+                            ROS2</b>. I work with <b>Nav2, SLAM, AMCL, TF2</b> and LiDAR-based waypoint navigation,
+                            tuning planners and controllers (<b>NavFn, Smac, MPPI, RPP</b>) and drive-level PID on
+                            simulated and real hardware. Built a forklift AMR simulation comparing SLAM Toolbox and
+                            Cartographer, a multi-robot system on Raspberry Pi, and a compact TurtleBot-class robot
+                            during my internship at <b>Spotless AI Robotics</b>. Comfortable with Gazebo/RViz, CAD in
+                            <b>SolidWorks and Fusion 360</b>, and embedded hardware including a <b>YOLOv8-guided
+                            robotic arm</b>.
                         </p>
                     </div>
                     <div class="term" aria-hidden="true">
@@ -1490,6 +1587,7 @@
         <section id="skills">
             <div class="container">
                 <div class="shead rv"><span class="sidx">02 //</span><h2 class="stitle">Toolkit</h2></div>
+                <div class="agent-line rv"><span class="pr">agent ›</span> scanning skills.json … <span class="ok">6 groups ✓</span></div>
                 <div class="skill-grid">
                     <div class="skill-card glass card3d rv" style="--d:.02s">
                         <div class="t3d" data-tilt>
@@ -1500,12 +1598,7 @@
                                 ROS / Navigation
                             </h3>
                             <div class="chip-row">
-                                <span class="chip on">ROS2 Humble</span><span class="chip on">Nav2</span><span
-                                    class="chip on">AMCL</span>
-                                <span class="chip">ROS1 Noetic</span><span class="chip">TF2</span><span
-                                    class="chip">SLAM</span>
-                                <span class="chip">ros2_control</span><span class="chip">colcon</span><span
-                                    class="chip">gmapping</span><span class="chip">cartographer</span>
+                                <span class="chip on chip-pop">ROS2 Humble</span><span class="chip on chip-pop">Nav2</span><span class="chip on chip-pop">AMCL</span><span class="chip chip-pop">ROS1 Noetic</span><span class="chip chip-pop">TF2</span><span class="chip chip-pop">SLAM Toolbox</span><span class="chip chip-pop">Cartographer</span><span class="chip chip-pop">gmapping</span><span class="chip chip-pop">ros2_control</span><span class="chip chip-pop">colcon</span><span class="chip chip-pop">robot_localization (EKF)</span><span class="chip chip-pop">NavFn</span><span class="chip chip-pop">Smac</span><span class="chip chip-pop">MPPI</span><span class="chip chip-pop">RPP</span><span class="chip chip-pop">DWB</span>
                             </div>
                         </div>
                     </div>
@@ -1518,9 +1611,7 @@
                                 Simulation
                             </h3>
                             <div class="chip-row">
-                                <span class="chip on">Gazebo Classic</span><span class="chip on">Gazebo Harmonic</span>
-                                <span class="chip">Ignition</span><span class="chip">RViz</span><span
-                                    class="chip">Gazebo-ROS bridge</span>
+                                <span class="chip on chip-pop">Gazebo Classic</span><span class="chip on chip-pop">Ignition Gazebo (Harmonic)</span><span class="chip chip-pop">RViz</span><span class="chip chip-pop">Gazebo-ROS bridge</span>
                             </div>
                         </div>
                     </div>
@@ -1532,12 +1623,7 @@
                                 Programming &amp; CV
                             </h3>
                             <div class="chip-row">
-                                <span class="chip on">Python</span><span class="chip on">OpenCV</span><span
-                                    class="chip on">YOLOv8</span>
-                                <span class="chip">C</span><span class="chip">Bash</span><span class="chip">NumPy</span><span
-                                    class="chip">Pandas</span>
-                                <span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span
-                                    class="chip">Keras</span>
+                                <span class="chip on chip-pop">Python</span><span class="chip chip-pop">C</span><span class="chip on chip-pop">OpenCV</span><span class="chip on chip-pop">YOLOv8</span><span class="chip chip-pop">TensorFlow</span><span class="chip chip-pop">Keras</span>
                             </div>
                         </div>
                     </div>
@@ -1550,12 +1636,7 @@
                                 Embedded Systems
                             </h3>
                             <div class="chip-row">
-                                <span class="chip on">Raspberry Pi</span><span class="chip">Jetson</span><span
-                                    class="chip">Odroid</span>
-                                <span class="chip">STM32</span><span class="chip">Arduino</span><span
-                                    class="chip">Teensy</span>
-                                <span class="chip">LiDAR integration</span><span class="chip">L298N</span><span
-                                    class="chip">ESP32</span><span class="chip">PlatformIO</span>
+                                <span class="chip on chip-pop">Raspberry Pi</span><span class="chip chip-pop">Jetson</span><span class="chip chip-pop">Odroid</span><span class="chip chip-pop">STM32</span><span class="chip chip-pop">Arduino</span><span class="chip chip-pop">Teensy</span><span class="chip chip-pop">ESP32</span><span class="chip chip-pop">LiDAR integration</span><span class="chip chip-pop">PCA9685</span><span class="chip chip-pop">MPU6050</span><span class="chip chip-pop">PlatformIO</span>
                             </div>
                         </div>
                     </div>
@@ -1568,9 +1649,7 @@
                                 Mechanical Design
                             </h3>
                             <div class="chip-row">
-                                <span class="chip on">SolidWorks</span><span class="chip on">Fusion 360</span>
-                                <span class="chip">Assembly design</span><span class="chip">DFM</span><span
-                                    class="chip">Component modeling</span>
+                                <span class="chip on chip-pop">SolidWorks</span><span class="chip on chip-pop">Fusion 360</span><span class="chip chip-pop">Assembly design</span><span class="chip chip-pop">Component modelling</span>
                             </div>
                         </div>
                     </div>
@@ -1583,10 +1662,7 @@
                                 DevOps / Tools
                             </h3>
                             <div class="chip-row">
-                                <span class="chip">Linux / Ubuntu</span><span class="chip">Git / GitHub</span><span
-                                    class="chip">SSH</span>
-                                <span class="chip">VS Code</span><span class="chip">CycloneDDS</span><span
-                                    class="chip">Flask</span><span class="chip">Jupyter / Colab</span>
+                                <span class="chip chip-pop">Linux / Ubuntu</span><span class="chip chip-pop">Git / GitHub</span><span class="chip chip-pop">SSH</span><span class="chip chip-pop">VS Code</span><span class="chip chip-pop">PlatformIO</span>
                             </div>
                         </div>
                     </div>
@@ -1597,26 +1673,25 @@
         <section id="projects">
             <div class="container">
                 <div class="shead rv"><span class="sidx">03 //</span><h2 class="stitle">Projects</h2></div>
+                <div class="agent-line rv"><span class="pr">agent ›</span> reading projects/ … <span class="ok">6 found ✓</span></div>
 
-                <div class="proj glass card3d rv">
+                <div class="proj glass card3d rv" style="--d:.05s">
                     <div class="t3d" data-tilt>
                         <div class="proj-head">
                             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                            <span class="proj-tag pri">ROS2 — Multi-robot</span>
-                            <span style="margin-left:auto">bumpy5 · bumpy7</span>
+                            <span class="proj-tag pri">ROS2 — Simulation</span>
+                            <span style="margin-left:auto">team project</span>
                         </div>
                         <div class="proj-body">
-                            <h3>Swarm Robotics using ROS2</h3>
-                            <p>Dual-robot swarm (bumpy5 &amp; bumpy7) on Raspberry Pi with ROS2 Humble and Nav2. Fixed
-                                namespaced TF2 frames and AMCL localization, then added zone-based random patrol with
-                                NavigateToPose and map-splitting for coverage. Building decentralized coordination over
-                                ROS2 topics, plus collaborative task allocation and formation control for autonomous
-                                swarm behaviour.</p>
-                            <div class="proj-stack">
-                                <span class="chip">ROS2 Humble</span><span class="chip">Nav2</span><span
-                                    class="chip">TF2</span><span class="chip">AMCL</span><span class="chip">Raspberry
-                                    Pi</span>
-                            </div>
+                            <h3>Forklift AMR — ROS2 SLAM &amp; Navigation</h3>
+                            <ul>
+                                <li>Contributed to a ROS2 Humble forklift AMR simulation in Gazebo (warehouse and hospital worlds).</li>
+                                <li>Compared SLAM Toolbox and Cartographer for mapping the same environment.</li>
+                                <li>Configured Nav2 with the Smac planner and Regulated Pure Pursuit controller, tuned for the forklift's long footprint and narrow aisles, with reverse driving.</li>
+                                <li>Added EKF-fused odometry, LiDAR, and an ultrasonic costmap layer for obstacles below the LiDAR plane.</li>
+                                <li>Wrote a custom behavior tree that follows the path with RPP and, on failure, clears the local costmap and replans.</li>
+                            </ul>
+                            <div class="proj-stack"><span class="chip chip-pop">ROS2 Humble</span><span class="chip chip-pop">Nav2</span><span class="chip chip-pop">Smac</span><span class="chip chip-pop">RPP</span><span class="chip chip-pop">SLAM Toolbox</span><span class="chip chip-pop">Cartographer</span><span class="chip chip-pop">EKF</span><span class="chip chip-pop">Gazebo</span></div>
                         </div>
                     </div>
                 </div>
@@ -1625,23 +1700,44 @@
                     <div class="t3d" data-tilt>
                         <div class="proj-head">
                             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                            <span class="proj-tag pri">ROS2 — Primary</span>
-                            <span style="margin-left:auto">cafe_service</span>
+                            <span class="proj-tag pri">ROS2 — Multi-robot</span>
+                            <span style="margin-left:auto">bumpy5 · bumpy7</span>
                         </div>
                         <div class="proj-body">
-                            <h3>Café Butler Robot</h3>
-                            <p>Modular ROS2 café-service robot with separate description, simulation, navigation, and
-                                task-execution packages. Full Nav2 + AMCL + LiDAR stack for waypoint-based table
-                                delivery, with Gazebo simulation and launch automation.</p>
-                            <div class="proj-stack">
-                                <span class="chip">ROS2</span><span class="chip">Nav2</span><span class="chip">AMCL</span><span
-                                    class="chip">LiDAR</span><span class="chip">Gazebo</span>
-                            </div>
+                            <h3>Swarm Robotics using ROS2</h3>
+                            <ul>
+                                <li>Built a dual-robot system (bumpy5, bumpy7) on Raspberry Pi with a team, using ROS2 Humble and Nav2 (NavFn).</li>
+                                <li>Resolved TF2 frame issues using namespaced frames (bumpy7/base_footprint, bumpy7/odom) and fixed AMCL localization failures.</li>
+                                <li>Developed a zone-based random patrol script using the NavigateToPose action, with map-splitting logic for multi-robot coverage.</li>
+                                <li>Working on a decentralized coordination system with topic-based inter-robot communication.</li>
+                                <li>Working on collaborative task allocation and formation control for swarm behavior.</li>
+                            </ul>
+                            <div class="proj-stack"><span class="chip chip-pop">ROS2 Humble</span><span class="chip chip-pop">Nav2</span><span class="chip chip-pop">TF2</span><span class="chip chip-pop">AMCL</span><span class="chip chip-pop">Raspberry Pi</span></div>
                         </div>
                     </div>
                 </div>
 
-                <div class="proj glass card3d rv" style="--d:.1s">
+                <div class="proj glass card3d rv" style="--d:.05s">
+                    <div class="t3d" data-tilt>
+                        <div class="proj-head">
+                            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="proj-tag">ROS1 — Simulation</span>
+                            <span style="margin-left:auto">20 kg payload</span>
+                        </div>
+                        <div class="proj-body">
+                            <h3>Akio MINI — Autonomous Mobile Robot</h3>
+                            <ul>
+                                <li>Designed and simulated a 20 kg differential-drive AMR using ROS1 Noetic.</li>
+                                <li>Implemented 2D SLAM (gmapping), localization, and autonomous navigation with the ROS Navigation Stack, using the default NavFn global planner.</li>
+                                <li>Tuned the global and local planner parameters for smooth path following and stable navigation.</li>
+                                <li>Used the Linorobot base and changed only the URDF (wheel separation and dimensions) to suit this robot.</li>
+                            </ul>
+                            <div class="proj-stack"><span class="chip chip-pop">ROS1 Noetic</span><span class="chip chip-pop">gmapping</span><span class="chip chip-pop">NavFn</span><span class="chip chip-pop">URDF</span><span class="chip chip-pop">Gazebo</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="proj glass card3d rv" style="--d:.05s">
                     <div class="t3d" data-tilt>
                         <div class="proj-head">
                             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1649,91 +1745,55 @@
                             <span style="margin-left:auto">250 kg payload</span>
                         </div>
                         <div class="proj-body">
-                            <h3>AMR — 250 kg Payload</h3>
-                            <p>Industrial ROS2 AMR carrying up to 250 kg. Integrated Nav2 with AMCL, LiDAR, and waypoint
-                                navigation; configured Smac, NavFn, and DWB planners, with namespaced multi-robot
-                                support and scalable launch configurations.</p>
-                            <div class="proj-stack">
-                                <span class="chip">Nav2</span><span class="chip">AMCL</span><span class="chip">Smac /
-                                NavFn / DWB</span><span class="chip">Multi-robot</span>
-                            </div>
+                            <h3>Autonomous Mobile Robot — 250 kg Payload</h3>
+                            <ul>
+                                <li>Developed a ROS2 AMR that carries payloads up to 250 kg in industrial environments.</li>
+                                <li>Integrated the Nav2 stack with AMCL, LiDAR, and waypoint-based autonomous navigation for indoor operation.</li>
+                                <li>Configured Nav2 with the NavFn planner and the default controller, and tuned the parameters for stable path following and obstacle avoidance.</li>
+                                <li>Tuned PID gains and adapted the URDF (wheel-to-wheel separation and geometry) to match the robot's hardware.</li>
+                                <li>Did the electrical wiring for the robot's drive, power, and sensor connections.</li>
+                            </ul>
+                            <div class="proj-stack"><span class="chip chip-pop">Nav2</span><span class="chip chip-pop">AMCL</span><span class="chip chip-pop">NavFn</span><span class="chip chip-pop">LiDAR</span><span class="chip chip-pop">PID</span><span class="chip chip-pop">Electrical wiring</span></div>
                         </div>
                     </div>
                 </div>
 
-                <div class="proj glass card3d rv" style="--d:.15s">
+                <div class="proj glass card3d rv" style="--d:.05s">
                     <div class="t3d" data-tilt>
                         <div class="proj-head">
                             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                            <span class="proj-tag">ROS1 — Industrial</span>
-                            <span style="margin-left:auto">20 kg payload</span>
+                            <span class="proj-tag">ROS2 — Service</span>
+                            <span style="margin-left:auto">cafe_service</span>
                         </div>
                         <div class="proj-body">
-                            <h3>AMR — 20 kg Payload</h3>
-                            <p>Differential-drive AMR in ROS1 Noetic with 2D SLAM (gmapping). Tuned global and local
-                                planner parameters for smooth path following, validated in Gazebo and RViz.</p>
-                            <div class="proj-stack">
-                                <span class="chip">ROS1 Noetic</span><span class="chip">gmapping</span><span
-                                    class="chip">Gazebo</span><span class="chip">RViz</span>
-                            </div>
+                            <h3>Cafe Butler Robot</h3>
+                            <ul>
+                                <li>Developed a modular ROS2 café service robot with separate packages for description, simulation, navigation, bring-up, and task execution.</li>
+                                <li>Built the navigation stack with Nav2, LiDAR, and AMCL, using NavFn and the default controller, for waypoint-based table delivery.</li>
+                                <li>Built Gazebo simulation and testing workflows with launch automation scripts.</li>
+                            </ul>
+                            <div class="proj-stack"><span class="chip chip-pop">ROS2</span><span class="chip chip-pop">Nav2</span><span class="chip chip-pop">AMCL</span><span class="chip chip-pop">LiDAR</span><span class="chip chip-pop">Gazebo</span></div>
                         </div>
                     </div>
                 </div>
 
-                <div class="proj glass card3d rv" style="--d:.2s">
+                <div class="proj glass card3d rv" style="--d:.05s">
                     <div class="t3d" data-tilt>
                         <div class="proj-head">
                             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
                             <span class="proj-tag">AI/ML — Computer Vision</span>
-                            <span style="margin-left:auto">25+ FPS edge</span>
+                            <span style="margin-left:auto">team project</span>
                         </div>
                         <div class="proj-body">
-                            <h3>Waste Segregation — YOLOv8 + 6-DOF Arm</h3>
-                            <p>YOLOv8 classifying waste into plastic, paper, metal, and organic at 25+ FPS on edge
-                                hardware, with OpenCV preprocessing and inverse kinematics driving a 6-DOF arm for
-                                pick-and-place sorting.</p>
-                            <div class="proj-stack">
-                                <span class="chip">YOLOv8</span><span class="chip">OpenCV</span><span class="chip">6-DOF
-                                arm</span><span class="chip">Inverse kinematics</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="proj glass card3d rv" style="--d:.25s">
-                    <div class="t3d" data-tilt>
-                        <div class="proj-head">
-                            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                            <span class="proj-tag">AI/ML — Sensor Fusion</span>
-                            <span style="margin-left:auto">field deployment</span>
-                        </div>
-                        <div class="proj-body">
-                            <h3>Elephant Intrusion Detection System</h3>
-                            <p>Fuses MPU6050 seismic vibration signatures with YOLOv8 camera confirmation to cut false
-                                positives, with zone-wise alerting, drone-based tracking, and acoustic deterrents.</p>
-                            <div class="proj-stack">
-                                <span class="chip">MPU6050</span><span class="chip">YOLOv8</span><span class="chip">Sensor
-                                fusion</span><span class="chip">Drones</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="proj glass card3d rv" style="--d:.3s">
-                    <div class="t3d" data-tilt>
-                        <div class="proj-head">
-                            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                            <span class="proj-tag">AI/ML — Smart India Hackathon</span>
-                            <span style="margin-left:auto">rice · wheat</span>
-                        </div>
-                        <div class="proj-body">
-                            <h3>Leaf Disease Detection System</h3>
-                            <p>CNN-based image classification for early-stage crop disease detection in rice and wheat,
-                                with data augmentation for generalization across lighting conditions.</p>
-                            <div class="proj-stack">
-                                <span class="chip">CNN</span><span class="chip">TensorFlow</span><span
-                                    class="chip">Augmentation</span><span class="chip">Classification</span>
-                            </div>
+                            <h3>Waste Plastic Sorting Robot Arm</h3>
+                            <ul>
+                                <li>Built a 6-DOF arm with a team on Raspberry Pi 3B+, using a PCA9685 driver with MG995 and SG90 servos.</li>
+                                <li>Used YOLOv8 and OpenCV to detect waste plastic for pick-and-place.</li>
+                                <li>Developed time-based servo angle control to work around the servos having no position feedback.</li>
+                                <li>Built a record-and-replay system that saves arm positions to JSON and replays them with a Python script.</li>
+                                <li>Designed and 3D printed the arm parts.</li>
+                            </ul>
+                            <div class="proj-stack"><span class="chip chip-pop">YOLOv8</span><span class="chip chip-pop">OpenCV</span><span class="chip chip-pop">Raspberry Pi</span><span class="chip chip-pop">PCA9685</span><span class="chip chip-pop">3D printing</span><span class="chip chip-pop">Python</span></div>
                         </div>
                     </div>
                 </div>
@@ -1744,27 +1804,21 @@
         <section id="experience">
             <div class="container">
                 <div class="shead rv"><span class="sidx">04 //</span><h2 class="stitle">Experience</h2></div>
+                <div class="agent-line rv"><span class="pr">agent ›</span> loading experience.log … <span class="ok">2 roles ✓</span></div>
                 <div class="exp-wrap">
                     <div class="exp glass card3d rv">
                         <div class="t3d" data-tilt>
                             <div class="exp-meta">
-                                <span class="exp-period">07/2026 — Present</span>
+                                <span class="exp-period">07/2026 — 12/2026</span>
                                 <span class="exp-org">Spotless AI Robotics — Salem</span>
                             </div>
                             <h3>Robot Operator Trainee (Intern)</h3>
                             <ul>
-                                <li>Deploy, operate, and maintain AMRs for hospital disinfection using ROS2-based
-                                    autonomous navigation.</li>
-                                <li>Configure and optimize ROS2 Nav2 with Smac and NavFn planners, SLAM, AMCL, and
-                                    LiDAR-based localization.</li>
-                                <li>Troubleshoot mapping, localization, TF, navigation, and planner issues during
-                                    real-world deployments.</li>
-                                <li>Validate autonomous and manual disinfection workflows with robotics engineers to
-                                    improve performance.</li>
-                                <li>Perform commissioning, calibration, and functional testing before field
-                                    deployment.</li>
-                                <li>Analyze navigation performance data to optimize localization accuracy and mission
-                                    reliability.</li>
+                                <li>Operated ROS2-based hospital-disinfection robots day to day: starting missions, monitoring them, charging the robots, and handling basic faults.</li>
+                                <li>Did most of the electrical wiring on the new SpotBot Lite V2 robot, following the lead engineer's instructions.</li>
+                                <li>Built a TurtleBot-style mini robot running the SpotBot Lite V1 software, and configured and optimized its Nav2 parameters (Smac Planner, MPPI Controller, AMCL, LiDAR localization).</li>
+                                <li>Tuned PID gains and adapted the URDF (wheel separation and dimensions) for the mini robot.</li>
+                                <li>Documented the mini robot's setup and tuning results in a project summary.</li>
                             </ul>
                         </div>
                     </div>
@@ -1775,17 +1829,12 @@
                                 <span class="exp-period">02/2024 — 02/2025</span>
                                 <span class="exp-org">Yoi Robotics LLP — Coimbatore</span>
                             </div>
-                            <h3>CAD Designer Intern</h3>
+                            <h3>CAD Designer (Intern)</h3>
                             <ul>
-                                <li>Designed and modeled 10+ robotic components using SolidWorks and Fusion 360.</li>
-                                <li>Reduced material usage by optimizing geometry while maintaining structural
-                                    integrity.</li>
-                                <li>Contributed to assembly-level design reviews on alignment and manufacturability.
-                                </li>
-                                <li>Prepared engineering drawings and manufacturing-ready models to industry standards.
-                                </li>
-                                <li>Performed interference checks and tolerance analysis to improve assembly
-                                    reliability.</li>
+                                <li>Designed and modeled 10+ robotic components in SolidWorks and Fusion 360 for industrial automation systems.</li>
+                                <li>Optimized component geometry to reduce material usage while keeping structural integrity and fit tolerances.</li>
+                                <li>Took part in assembly design reviews covering alignment, manufacturability and real-world constraints.</li>
+                                <li>Prepared engineering drawings and manufacturing-ready models, and validated designs with interference checks and tolerance analysis.</li>
                             </ul>
                         </div>
                     </div>
@@ -1796,6 +1845,7 @@
         <section id="education">
             <div class="container">
                 <div class="shead rv"><span class="sidx">05 //</span><h2 class="stitle">Education</h2></div>
+                <div class="agent-line rv"><span class="pr">agent ›</span> verifying transcript … <span class="ok">CGPA 8.05 ✓</span></div>
                 <div class="edu-grid">
                     <div class="edu-card glass card3d rv" style="--d:.02s">
                         <div class="t3d" data-tilt>
@@ -1810,9 +1860,7 @@
                     <div class="cert"><b>Python Programming</b><span>Infosys Springboard</span></div>
                     <div class="cert"><b>SolidWorks</b><span>LinkedIn Learning</span></div>
                     <div class="cert"><b>MATLAB &amp; Simulink Onramp</b><span>MathWorks</span></div>
-                    <div class="cert"><b>Excel with Copilot</b><span>LinkedIn Learning</span></div>
-                    <div class="cert"><b>Digital Works</b><span>Google</span></div>
-                </div>
+                                    </div>
             </div>
         </section>
 
@@ -2229,6 +2277,107 @@
                 });
             }, { threshold: 0.12 });
             document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+        })();
+
+        // ===== agent typing + sliding =====
+        (function () {
+            var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduced || !('IntersectionObserver' in window)) return;
+
+            // alternate slide direction for cards
+            document.querySelectorAll('.proj.rv, .exp.rv, .edu-card.rv, .skill-card.rv').forEach(function (el, i) {
+                el.classList.add(i % 2 === 0 ? 'from-l' : 'from-r');
+            });
+            // chips pop in one after another
+            document.querySelectorAll('.chip-row, .proj-stack').forEach(function (row) {
+                row.querySelectorAll('.chip-pop').forEach(function (c, i) { c.style.transitionDelay = (0.25 + i * 0.045) + 's'; });
+            });
+
+            function makeCaret() {
+                var c = document.createElement('span');
+                c.className = 'tx-caret';
+                c.setAttribute('aria-hidden', 'true');
+                return c;
+            }
+
+            // prepare: remember the text of an element, then blank it (height is locked so layout doesn't jump)
+            function prep(el) {
+                var h = el.getBoundingClientRect().height;
+                var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n;
+                while ((n = w.nextNode())) { if (n.nodeValue.trim() || /\S/.test(n.nodeValue) || n.nodeValue.length) nodes.push({ n: n, t: n.nodeValue }); }
+                nodes = nodes.filter(function (x) { return x.t.length; });
+                if (!nodes.length) return null;
+                el.style.minHeight = h + 'px';
+                el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+                nodes.forEach(function (x) { x.n.nodeValue = ''; });
+                var total = nodes.reduce(function (a, x) { return a + x.t.length; }, 0);
+                return { el: el, nodes: nodes, total: total };
+            }
+
+            // type one prepared element; returns a promise
+            function type(job, msPerChar, caret) {
+                return new Promise(function (done) {
+                    var shown = 0, start = null, ni = 0, used = 0;
+                    function frame(ts) {
+                        if (start === null) start = ts;
+                        var want = Math.min(job.total, Math.floor((ts - start) / msPerChar));
+                        while (shown < want) {
+                            var cur = job.nodes[ni];
+                            var take = Math.min(want - shown, cur.t.length - used);
+                            used += take; shown += take;
+                            cur.n.nodeValue = cur.t.slice(0, used);
+                            if (used >= cur.t.length) { ni++; used = 0; }
+                        }
+                        var live = job.nodes[Math.min(ni, job.nodes.length - 1)].n;
+                        if (live.parentNode) live.parentNode.insertBefore(caret, live.nextSibling);
+                        if (shown < job.total) requestAnimationFrame(frame);
+                        else { job.el.style.minHeight = ''; job.el.removeAttribute('aria-label'); done(); }
+                    }
+                    requestAnimationFrame(frame);
+                });
+            }
+
+            function run(jobs, budgetMs) {
+                var caret = makeCaret();
+                var total = jobs.reduce(function (a, j) { return a + j.total; }, 0) || 1;
+                var ms = Math.max(4, Math.min(20, budgetMs / total));
+                var p = Promise.resolve();
+                jobs.forEach(function (j) { p = p.then(function () { return type(j, ms, caret); }); });
+                return p.then(function () { if (caret.parentNode) caret.parentNode.removeChild(caret); });
+            }
+
+            // everything runs after fonts + layout settle so locked heights are right
+            function init() {
+                // the hero types first, then its terminal; every other block types on its own when it slides in
+                var heroChain = Promise.resolve();
+                function enqueue(jobs, budget) { heroChain = heroChain.then(function () { return run(jobs, budget); }); }
+
+                // hero: type tag, role, location, then the terminal lines
+                var hero = ['.hero-tag', '.hero-role', '.hero-loc'].map(function (q) { return document.querySelector(q); }).filter(Boolean).map(prep).filter(Boolean);
+                var term = Array.prototype.map.call(document.querySelectorAll('.term-body .ln'), prep).filter(Boolean);
+                enqueue(hero, 1800);
+                enqueue(term, 2400);
+
+                // sections: type the agent line + text when the block slides into view
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) {
+                        if (!en.isIntersecting) return;
+                        io.unobserve(en.target);
+                        run(en.target.__jobs, 2600);
+                    });
+                }, { threshold: 0.25 });
+
+                document.querySelectorAll('.rv').forEach(function (block) {
+                    var els = block.matches('.agent-line') ? [block] : Array.prototype.slice.call(block.querySelectorAll('.proj-body h3, .proj-body li, .exp h3, .exp li, .about-card p, .contact-grid p'));
+                    // contact paragraph and about paragraph live inside .rv blocks
+                    var jobs = els.map(prep).filter(Boolean);
+                    if (jobs.length) { block.__jobs = jobs; io.observe(block); }
+                });
+            }
+
+            (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+                requestAnimationFrame(init);
+            });
         })();
 
         // nav current section
