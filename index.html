@@ -1400,6 +1400,126 @@
             }
         }
 
+        /* ============ ROBOT AGENTS ============ */
+        #agents {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            z-index: 60;
+            pointer-events: none;
+        }
+
+        .ag {
+            --c: #3b82f6;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity .5s ease;
+        }
+
+        .ag.out {
+            opacity: 0;
+        }
+
+        .ag-sel {
+            position: absolute;
+            border: 1.5px solid var(--c);
+            background: color-mix(in srgb, var(--c) 7%, transparent);
+            border-radius: 3px;
+            transition: transform .28s cubic-bezier(.3, .7, .2, 1), width .28s, height .28s;
+        }
+
+        .ag-dim {
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            transform: translate(-50%, 5px);
+            background: var(--c);
+            color: #fff;
+            font: 600 10px/1 'JetBrains Mono', monospace;
+            padding: 3px 6px;
+            border-radius: 3px;
+            white-space: nowrap;
+        }
+
+        .ag-tag {
+            position: absolute;
+            right: 0;
+            top: -22px;
+            background: #0b1220;
+            color: #e9effc;
+            border: 1px solid rgba(255, 255, 255, .18);
+            font: 500 10px/1 'JetBrains Mono', monospace;
+            padding: 4px 7px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .ag-cur {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: transform .12s linear;
+            will-change: transform;
+        }
+
+        .ag-cur svg.arrow {
+            display: block;
+            width: 16px;
+            height: 16px;
+            fill: var(--c);
+            stroke: #fff;
+            stroke-width: 1.2;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4));
+        }
+
+        .ag-name {
+            position: absolute;
+            left: 12px;
+            top: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--c);
+            color: #fff;
+            font: 600 10px/1 'JetBrains Mono', monospace;
+            padding: 3px 7px 3px 4px;
+            border-radius: 999px;
+            white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
+        }
+
+        .ag-name svg {
+            width: 14px;
+            height: 14px;
+            background: rgba(255, 255, 255, .92);
+            border-radius: 50%;
+            padding: 1.5px;
+            animation: botbob .9s ease-in-out infinite;
+        }
+
+        @keyframes botbob {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-1.5px);
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .ag-dim,
+            .ag-tag {
+                display: none;
+            }
+        }
+
         /* ============ REVEAL ============ */
         .rv {
             opacity: 0;
@@ -1481,6 +1601,7 @@
 <body>
 
     <div class="bg-scene" id="sceneHost" aria-hidden="true"></div>
+    <div id="agents" aria-hidden="true"></div>
     <div id="prog" aria-hidden="true"></div>
 
     <nav>
@@ -1673,7 +1794,7 @@
         <section id="projects">
             <div class="container">
                 <div class="shead rv"><span class="sidx">03 //</span><h2 class="stitle">Projects</h2></div>
-                <div class="agent-line rv"><span class="pr">agent ›</span> reading projects/ … <span class="ok">6 found ✓</span></div>
+                <div class="agent-line rv"><span class="pr">agent ›</span> reading projects/ … <span class="ok">8 found ✓</span></div>
 
                 <div class="proj glass card3d rv" style="--d:.05s">
                     <div class="t3d" data-tilt>
@@ -1797,6 +1918,43 @@
                         </div>
                     </div>
                 </div>
+                <div class="proj glass card3d rv" style="--d:.05s">
+                    <div class="t3d" data-tilt>
+                        <div class="proj-head">
+                            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="proj-tag">AI/ML — Sensor Fusion</span>
+                            <span style="margin-left:auto">field deployment</span>
+                        </div>
+                        <div class="proj-body">
+                            <h3>Elephant Intrusion Detection System</h3>
+                            <p>Fuses MPU6050 seismic vibration signatures with YOLOv8 camera confirmation to cut false
+                                positives, with zone-wise alerting, drone-based tracking, and acoustic deterrents.</p>
+                            <div class="proj-stack">
+                                <span class="chip">MPU6050</span><span class="chip">YOLOv8</span><span class="chip">Sensor
+                                fusion</span><span class="chip">Drones</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="proj glass card3d rv" style="--d:.05s">
+                    <div class="t3d" data-tilt>
+                        <div class="proj-head">
+                            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="proj-tag">AI/ML — Smart India Hackathon</span>
+                            <span style="margin-left:auto">rice · wheat</span>
+                        </div>
+                        <div class="proj-body">
+                            <h3>Leaf Disease Detection System</h3>
+                            <p>CNN-based image classification for early-stage crop disease detection in rice and wheat,
+                                with data augmentation for generalization across lighting conditions.</p>
+                            <div class="proj-stack">
+                                <span class="chip">CNN</span><span class="chip">TensorFlow</span><span
+                                    class="chip">Augmentation</span><span class="chip">Classification</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
             </div>
         </section>
@@ -1860,6 +2018,8 @@
                     <div class="cert"><b>Python Programming</b><span>Infosys Springboard</span></div>
                     <div class="cert"><b>SolidWorks</b><span>LinkedIn Learning</span></div>
                     <div class="cert"><b>MATLAB &amp; Simulink Onramp</b><span>MathWorks</span></div>
+                    <div class="cert"><b>Excel with Copilot</b><span>LinkedIn Learning</span></div>
+                    <div class="cert"><b>Digital Works</b><span>Google</span></div>
                                     </div>
             </div>
         </section>
@@ -2293,6 +2453,43 @@
                 row.querySelectorAll('.chip-pop').forEach(function (c, i) { c.style.transitionDelay = (0.25 + i * 0.045) + 's'; });
             });
 
+            var HOST = document.getElementById('agents');
+            var BOTS = [
+                { n: 'Nav2-bot', c: '#3b82f6' }, { n: 'SLAM-bot', c: '#ef4444' }, { n: 'AMCL-bot', c: '#eab308' },
+                { n: 'Vision-bot', c: '#10b981' }, { n: 'Planner', c: '#8b5cf6' }, { n: 'Odom-bot', c: '#f97316' }
+            ];
+            var botN = 0;
+            var ROBOT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" style="color:%C%"><path d="M8 1.5v2"/><circle cx="8" cy="1.2" r=".7" fill="currentColor"/><rect x="2.5" y="3.5" width="11" height="8" rx="2.2"/><circle cx="5.9" cy="7.4" r="1" fill="currentColor"/><circle cx="10.1" cy="7.4" r="1" fill="currentColor"/><path d="M5.5 13.5h5"/></svg>';
+            var ARROW = '<svg class="arrow" viewBox="0 0 16 16"><path d="M2 1l11 5.2-4.6 1.4L6.8 12.5z"/></svg>';
+
+            function spawnAgent() {
+                var b = BOTS[botN++ % BOTS.length];
+                var el = document.createElement('div');
+                el.className = 'ag';
+                el.style.setProperty('--c', b.c);
+                el.innerHTML = '<div class="ag-sel"><span class="ag-tag"></span><span class="ag-dim"></span></div>' +
+                    '<div class="ag-cur">' + ARROW + '<span class="ag-name">' + ROBOT.replace('%C%', b.c) + b.n + '</span></div>';
+                HOST.appendChild(el);
+                var sel = el.querySelector('.ag-sel'), cur = el.querySelector('.ag-cur');
+                var tag = el.querySelector('.ag-tag'), dim = el.querySelector('.ag-dim');
+                var sy = function () { return window.pageYOffset || 0; }, sx = function () { return window.pageXOffset || 0; };
+                return {
+                    focus: function (target) {
+                        var r = target.getBoundingClientRect();
+                        sel.style.transform = 'translate(' + (r.left + sx() - 4) + 'px,' + (r.top + sy() - 3) + 'px)';
+                        sel.style.width = (r.width + 8) + 'px'; sel.style.height = (r.height + 6) + 'px';
+                        dim.textContent = Math.round(r.width) + ' × ' + Math.round(r.height);
+                        tag.textContent = '<' + target.tagName.toLowerCase() + '>';
+                    },
+                    follow: function (c) {
+                        var r = c.getBoundingClientRect();
+                        if (!r.width && !r.height) return;
+                        cur.style.transform = 'translate(' + (r.right + sx() - 2) + 'px,' + (r.bottom + sy() - 4) + 'px)';
+                    },
+                    leave: function () { el.classList.add('out'); setTimeout(function () { el.remove(); }, 600); }
+                };
+            }
+
             function makeCaret() {
                 var c = document.createElement('span');
                 c.className = 'tx-caret';
@@ -2315,9 +2512,10 @@
             }
 
             // type one prepared element; returns a promise
-            function type(job, msPerChar, caret) {
+            function type(job, msPerChar, caret, agent) {
                 return new Promise(function (done) {
                     var shown = 0, start = null, ni = 0, used = 0;
+                    if (agent) agent.focus(job.el);
                     function frame(ts) {
                         if (start === null) start = ts;
                         var want = Math.min(job.total, Math.floor((ts - start) / msPerChar));
@@ -2330,6 +2528,7 @@
                         }
                         var live = job.nodes[Math.min(ni, job.nodes.length - 1)].n;
                         if (live.parentNode) live.parentNode.insertBefore(caret, live.nextSibling);
+                        if (agent) { agent.focus(job.el); agent.follow(caret); }
                         if (shown < job.total) requestAnimationFrame(frame);
                         else { job.el.style.minHeight = ''; job.el.removeAttribute('aria-label'); done(); }
                     }
@@ -2339,11 +2538,12 @@
 
             function run(jobs, budgetMs) {
                 var caret = makeCaret();
+                var agent = spawnAgent();
                 var total = jobs.reduce(function (a, j) { return a + j.total; }, 0) || 1;
                 var ms = Math.max(4, Math.min(20, budgetMs / total));
                 var p = Promise.resolve();
-                jobs.forEach(function (j) { p = p.then(function () { return type(j, ms, caret); }); });
-                return p.then(function () { if (caret.parentNode) caret.parentNode.removeChild(caret); });
+                jobs.forEach(function (j) { p = p.then(function () { return type(j, ms, caret, agent); }); });
+                return p.then(function () { if (caret.parentNode) caret.parentNode.removeChild(caret); agent.leave(); });
             }
 
             // everything runs after fonts + layout settle so locked heights are right
@@ -2368,7 +2568,7 @@
                 }, { threshold: 0.25 });
 
                 document.querySelectorAll('.rv').forEach(function (block) {
-                    var els = block.matches('.agent-line') ? [block] : Array.prototype.slice.call(block.querySelectorAll('.proj-body h3, .proj-body li, .exp h3, .exp li, .about-card p, .contact-grid p'));
+                    var els = block.matches('.agent-line') ? [block] : Array.prototype.slice.call(block.querySelectorAll('.proj-body h3, .proj-body li, .proj-body p, .exp h3, .exp li, .about-card p, .contact-grid p'));
                     // contact paragraph and about paragraph live inside .rv blocks
                     var jobs = els.map(prep).filter(Boolean);
                     if (jobs.length) { block.__jobs = jobs; io.observe(block); }
