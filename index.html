@@ -1400,6 +1400,23 @@
             }
         }
 
+        /* touch screens don't use the tilt effect: flatten the 3D layers so phone GPUs don't drop card headers */
+        @media (hover: none), (max-width: 820px) {
+            .card3d {
+                perspective: none;
+            }
+
+            .t3d {
+                transform-style: flat;
+                will-change: auto;
+            }
+
+            .proj-head {
+                position: relative;
+                z-index: 1;
+            }
+        }
+
         @media (hover: none) {
 
             .glass,
