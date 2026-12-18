@@ -1400,6 +1400,16 @@
             }
         }
 
+        @media (hover: none) {
+
+            .glass,
+            .term,
+            nav {
+                -webkit-backdrop-filter: blur(10px) !important;
+                backdrop-filter: blur(10px) !important;
+            }
+        }
+
         /* ============ ROBOT AGENTS ============ */
         #agents {
             position: absolute;
@@ -2082,14 +2092,15 @@
             }
 
             const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const lite = matchMedia('(hover: none)').matches || innerWidth < 820; // phones/tablets get a lighter scene
             let renderer;
             try {
-                renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+                renderer = new THREE.WebGLRenderer({ antialias: !lite, alpha: true, powerPreference: lite ? 'default' : 'high-performance' });
             } catch (e) {
                 document.body.classList.add('no3d');
                 return;
             }
-            renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+            renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 1.25 : 2));
             renderer.setSize(innerWidth, innerHeight);
             host.appendChild(renderer.domElement);
 
@@ -2389,9 +2400,14 @@
                 renderer.render(scene, camera);
             }
 
+            // on phones: pause drawing while the page is being scrolled, and draw at ~30fps otherwise
+            let lastScroll = 0, tick = 0;
+            if (lite) addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
             function loop() {
                 if (!running) return;
-                renderFrame(clock.getElapsedTime());
+                tick++;
+                const scrolling = lite && performance.now() - lastScroll < 140;
+                if (!scrolling && (!lite || tick % 2 === 0)) renderFrame(clock.getElapsedTime());
                 requestAnimationFrame(loop);
             }
             loop();
@@ -2547,14 +2563,21 @@
                 });
             }
 
+            var active = 0;
             function run(jobs, budgetMs) {
+                // scrolling fast starts many blocks at once; beyond 2, just show the text so scrolling stays smooth
+                if (active >= 2) {
+                    jobs.forEach(function (j) { j.nodes.forEach(function (x) { x.n.nodeValue = x.t; }); j.el.style.minHeight = ''; j.el.removeAttribute('aria-label'); });
+                    return Promise.resolve();
+                }
+                active++;
                 var caret = makeCaret();
                 var agent = spawnAgent();
                 var total = jobs.reduce(function (a, j) { return a + j.total; }, 0) || 1;
                 var ms = Math.max(4, Math.min(20, budgetMs / total));
                 var p = Promise.resolve();
                 jobs.forEach(function (j) { p = p.then(function () { return type(j, ms, caret, agent); }); });
-                return p.then(function () { if (caret.parentNode) caret.parentNode.removeChild(caret); agent.leave(); });
+                return p.then(function () { active--; if (caret.parentNode) caret.parentNode.removeChild(caret); agent.leave(); });
             }
 
             // everything runs after fonts + layout settle so locked heights are right
