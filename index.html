@@ -2462,6 +2462,17 @@
             var ROBOT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" style="color:%C%"><path d="M8 1.5v2"/><circle cx="8" cy="1.2" r=".7" fill="currentColor"/><rect x="2.5" y="3.5" width="11" height="8" rx="2.2"/><circle cx="5.9" cy="7.4" r="1" fill="currentColor"/><circle cx="10.1" cy="7.4" r="1" fill="currentColor"/><path d="M5.5 13.5h5"/></svg>';
             var ARROW = '<svg class="arrow" viewBox="0 0 16 16"><path d="M2 1l11 5.2-4.6 1.4L6.8 12.5z"/></svg>';
 
+            // label shown on the agent's box: the title of whatever it is writing into
+            function titleFor(el) {
+                var card = el.closest('.proj, .exp');
+                if (card) { var h = card.querySelector('h3'); if (h) return (h.getAttribute('data-title') || h.textContent || h.getAttribute('aria-label') || '').trim(); }
+                var sec = el.closest('section');
+                if (sec && sec.id) { var t = sec.querySelector('.stitle, h2'); if (t) return t.textContent.trim(); }
+                if (el.closest('.term')) return 'Terminal';
+                if (el.closest('#hero')) return 'Hero';
+                return 'Writing…';
+            }
+
             function spawnAgent() {
                 var b = BOTS[botN++ % BOTS.length];
                 var el = document.createElement('div');
@@ -2478,7 +2489,7 @@
                         var r = target.getBoundingClientRect();
                         sel.style.transform = 'translate(' + (r.left + sx() - 4) + 'px,' + (r.top + sy() - 3) + 'px)';
                         sel.style.width = (r.width + 8) + 'px'; sel.style.height = (r.height + 6) + 'px';
-                        dim.textContent = Math.round(r.width) + ' × ' + Math.round(r.height);
+                        dim.textContent = titleFor(target);
                         tag.textContent = '<' + target.tagName.toLowerCase() + '>';
                     },
                     follow: function (c) {
@@ -2548,6 +2559,7 @@
 
             // everything runs after fonts + layout settle so locked heights are right
             function init() {
+                document.querySelectorAll('.proj h3, .exp h3').forEach(function (h) { h.setAttribute('data-title', h.textContent.trim()); });
                 // the hero types first, then its terminal; every other block types on its own when it slides in
                 var heroChain = Promise.resolve();
                 function enqueue(jobs, budget) { heroChain = heroChain.then(function () { return run(jobs, budget); }); }
